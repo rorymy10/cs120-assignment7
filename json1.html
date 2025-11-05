@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+
+        <script>
+                // Song list JSON object placed at the top of the file and assigned to a variable
+                var songList = {
+                        "songs": [
+                                {
+                                        "title": "Hey Jude",
+                                        "artist": "The Beatles",
+                                        "year": 1968,
+                                        "genres": ["rock", "pop"]
+                                },
+                                {
+                                        "title": "Jolene",
+                                        "artist": "Dolly Parton",
+                                        "year": 1973,
+                                        "genres": ["country"]
+                                },
+                                {
+                                        "title": "Smells Like Teen Spirit",
+                                        "artist": "Nirvana",
+                                        "year": 1991,
+                                        "genres": ["rock", "grunge"]
+                                },
+                                {
+                                        "title": "Billie Jean",
+                                        "artist": "Michael Jackson",
+                                        "year": 1982,
+                                        "genres": ["pop", "funk"]
+                                },
+                                {
+                                        "title": "Enter Sandman",
+                                        "artist": "Metallica",
+                                        "year": 1991,
+                                        "genres": ["metal"]
+                                },
+                                {
+                                        "title": "A Message to You, Rudy",
+                                        "artist": "The Specials",
+                                        "year": 1979,
+                                        "genres": ["ska", "reggae"]
+                                },
+                                {
+                                        "title": "Rolling in the Deep",
+                                        "artist": "Adele",
+                                        "year": 2010,
+                                        "genres": ["pop", "soul"]
+                                },
+                                {
+                                        "title": "Take Me Home, Country Roads",
+                                        "artist": "John Denver",
+                                        "year": 1971,
+                                        "genres": ["country", "folk"]
+                                }
+                        ]
+                };
+        </script>
+</head>
+<body>
+        <h1>Song List (JSON FORMAT)</h1>
+        <p id="output" style="white-space: pre-wrap; background:#f7f7f7; padding:10px; border:1px solid #ddd;
+        max-width:900px; overflow:auto;"></p>
+
+        <script>
+                var jsonString = JSON.stringify(songList, null, 2); // pretty-print with 2-space indent
+                var out = document.getElementById('output');
+                if (out) {
+                        out.textContent = jsonString;
+                }
+        </script>
+
+</body>
+</html>

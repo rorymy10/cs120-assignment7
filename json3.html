@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, Roboto, Arial, sans-serif; padding: 1rem; }
+        label, select, button { font-size: 1rem; }
+        #results { margin-top: 1rem; }
+        #results ul { padding-left: 1.2rem; }
+    </style>
+</head>
+<body>
+    <h1>Filter songs by genre</h1>
+
+    <form id="filterForm">
+        <label for="genreSelect">Choose a genre:</label>
+        <select id="genreSelect">
+            <option value="">-- loading genres --</option>
+        </select>
+        <button type="button" id="filterBtn">Filter</button>
+    </form>
+
+    <div id="results" aria-live="polite"></div>
+
+    <script>
+        // Load songs.json and initialize the UI
+        $.get('songs.json')
+            .done(function(data) {
+                const songs = (data && data.songs) || [];
+
+                // build unique set of genres from the songs JSON
+                const genreSet = new Set();
+                songs.forEach(s => (s.genres || []).forEach(g => genreSet.add(g)));
+
+                // convert to sorted array
+                const genres = Array.from(genreSet).sort((a,b) => a.localeCompare(b));
+
+                const $select = $('#genreSelect');
+                $select.empty();
+                $select.append($('<option>').val('').text('-- select a genre --'));
+                genres.forEach(g => $select.append($('<option>').val(g).text(g)));
+
+                window._songsData = songs;
+            })
+            .fail(function() {
+                $('#genreSelect').empty().append($('<option>').val('').text('-- failed to load genres --'));
+                $('#results').text('Failed to load songs.json');
+            });
+
+        // Use jQuery to display results
+        $('#filterBtn').on('click', function() {
+            const genre = $('#genreSelect').val();
+            const $results = $('#results');
+            $results.empty();
+
+            if (!genre) {
+                $results.text('Please select a genre and click Filter.');
+                return;
+            }
+
+            const songs = window._songsData || [];
+            const matched = songs.filter(s => (s.genres || []).includes(genre));
+
+            if (!matched.length) {
+                $results.text('No songs found for "' + genre + '".');
+                return;
+            }
+
+            const $ul = $('<ul>');
+            matched.forEach(s => $ul.append($('<li>').text(s.title)));
+            $results.append($ul);
+        });
+    </script>
+</body>
+</html>

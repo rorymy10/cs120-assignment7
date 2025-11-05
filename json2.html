@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <style>
+                body { font-family: system-ui, -apple-system, Roboto, Arial, sans-serif; padding: 1rem; }
+                .song { margin-bottom: 1.2rem; padding-bottom: .6rem; border-bottom: 1px solid #eee; }
+                .song h2 { margin: 0 0 .2rem 0; font-size: 1.1rem; }
+                .meta { color: #333; margin: 0.1rem 0; }
+        </style>
+</head>
+<body>
+        <h1>Song List (loaded from songs.json)</h1>
+
+        <div id="songOutput">Loading songs...</div>
+
+                <script>
+                        $.get('songs.json')
+                                .done(data => {
+                                        const songs = (data && data.songs) || [];
+                                        const container = document.getElementById('songOutput');
+                                        if (!container) return;
+
+                                        container.innerHTML = songs.length
+                                                ? songs.map(s => `
+                                                        <div class="song">
+                                                                <h2>${s.title}</h2>
+                                                                <p class="meta">Artist: ${s.artist}</p>
+                                                                <p class="meta">Genre: ${(s.genres||[]).join(', ')}</p>
+                                                                <p class="meta">Released ${s.year}</p>
+                                                        </div>
+                                                `).join('')
+                                                : '<p>No songs found in songs.json</p>';
+                                })
+                                .fail(() => {
+                                        const container = document.getElementById('songOutput');
+                                        if (container) container.innerHTML = '<p style="color:maroon;">Failed to load songs.json</p>';
+                                });
+                </script>
+
+</body>
+</html>

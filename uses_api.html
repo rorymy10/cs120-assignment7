@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+</head>
+<body>
+                <main style="font-family: system-ui, -apple-system, sans-serif; max-width:720px; margin:32px auto; text-align:center;">
+                        <h1>Random Cat</h1>
+
+                        <p>Click the button to load a new cat image from <a href="https://cataas.com" target="_blank" rel="noopener">cataas.com</a>.</p>
+
+                        <button id="newCat" style="padding:8px 12px;font-size:16px">New cat</button>
+
+                        <div style="margin-top:16px">
+                                <img id="catImg" alt="Cat from cataas.com" style="max-width:100%; border:1px solid #ddd; display:block; margin:12px auto;" />
+                        </div>
+                </main>
+
+                <script>
+                const btn = document.getElementById('newCat');
+                const img = document.getElementById('catImg');
+
+                function loadNewCat() {
+                        img.src = 'https://cataas.com/cat?cb=' + Date.now();
+                        img.alt = 'Random cat from cataas.com';
+                }
+
+                btn.addEventListener('click', loadNewCat);
+
+                loadNewCat();
+                </script>
+</body>
+</html>

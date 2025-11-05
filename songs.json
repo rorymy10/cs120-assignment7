@@ -1,0 +1,12 @@
+{
+  "songs": [
+    { "title": "Hey Jude", "artist": "The Beatles", "year": 1968, "genres": ["rock", "pop"] },
+    { "title": "Jolene", "artist": "Dolly Parton", "year": 1973, "genres": ["country"] },
+    { "title": "Smells Like Teen Spirit", "artist": "Nirvana", "year": 1991, "genres": ["rock", "grunge"] },
+    { "title": "Billie Jean", "artist": "Michael Jackson", "year": 1982, "genres": ["pop", "funk"] },
+    { "title": "Enter Sandman", "artist": "Metallica", "year": 1991, "genres": ["metal"] },
+    { "title": "A Message to You, Rudy", "artist": "The Specials", "year": 1979, "genres": ["ska", "reggae"] },
+    { "title": "Rolling in the Deep", "artist": "Adele", "year": 2010, "genres": ["pop", "soul"] },
+    { "title": "Take Me Home, Country Roads", "artist": "John Denver", "year": 1971, "genres": ["country", "folk"] }
+  ]
+}
